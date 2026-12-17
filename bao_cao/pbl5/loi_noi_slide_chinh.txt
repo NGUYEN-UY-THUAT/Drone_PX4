@@ -1,0 +1,75 @@
+LỜI NÓI CHO CÁC SLIDE CHÍNH
+File trình chiếu: slides_pbl5_trinh_bay.pptx (59 slide)
+Các slide không có trong danh sách này: lướt qua.
+
+Danh sách slide chính: 2, 4, 16, 17, 20, 23, 25, 31, 33, 38, 40, 47, 55, 57
+
+======================================================================
+SLIDE 2: Đặt vấn đề
+======================================================================
+Thưa thầy, để đánh giá tình trạng một con đường, chỉ số cơ bản nhất là lưu lượng xe, tức là bao nhiêu xe đi qua trong một phút. Hiện nay lưu lượng chủ yếu được đo bằng camera giao thông cố định, và loại camera này có bốn hạn chế, như cột bên trái. Một là camera đứng yên nên chỉ nhìn được một đoạn đường hoặc một nút giao. Hai là muốn lắp phải có cột, nguồn điện, đường truyền, nên tốn kém và khó di dời. Ba là camera đặt thấp, xe lớn như xe buýt dễ che khuất các xe phía sau. Bốn là khi có sự cố, sự kiện hay đoạn đường thi công ở chỗ chưa có camera thì không đo được. Vì vậy nhóm em mở rộng sang camera gắn trên UAV, như cột bên phải: UAV bay đến đúng nơi cần quan sát, không cần lắp đặt, và nhìn từ trên cao nên ít bị che khuất. Tuy nhiên UAV chỉ bay được trong thời gian pin cho phép, nên nhóm xem UAV là giải pháp bổ sung, không thay thế camera cố định.
+
+======================================================================
+SLIDE 4: Kết quả chính đạt được
+======================================================================
+Trước khi đi vào chi tiết, em xin tóm tắt ba kết quả chính. Thứ nhất, về nhận diện: chỉ số mAP50, tức là độ chính xác trung bình của mô hình khi khung dự đoán trùng với khung thật từ 50% trở lên, tăng từ 0,402 của mô hình gốc lên 0,982 sau khi nhóm tinh chỉnh. Thứ hai, về đếm xe: trong 136 xe hệ thống đếm, có 135 xe là đúng, nên độ chính xác đạt 99,3%; nhưng so với 173 xe thật đi qua thì hệ thống mới đếm được 78%, nghĩa là còn bỏ sót. Thứ ba, về giao diện: từ lúc camera chụp ảnh đến lúc ảnh có khung nhận diện hiện trên trình duyệt mất trung bình 116 mili giây, tức là hiển thị gần như tức thời.
+
+======================================================================
+SLIDE 16: Hai mức điều khiển: Onboard và Offboard
+======================================================================
+Theo góp ý của thầy, nhóm làm rõ hai mức điều khiển UAV. Mức thứ nhất là onboard, tức là các thuật toán chạy ngay trên bộ điều khiển bay PX4, như thẻ bên trái. Bộ lọc EKF2, là bộ lọc Kalman mở rộng, kết hợp dữ liệu từ cảm biến quán tính IMU, GPS và cảm biến khí áp, vốn đều có nhiễu, để ước lượng chính xác vị trí và tư thế của UAV. Dựa trên ước lượng đó, các bộ điều khiển PID xếp nhiều tầng: tầng ngoài tính vận tốc cần có để đến vị trí mong muốn, tầng tiếp theo tính góc nghiêng cần có để đạt vận tốc đó, tầng trong cùng tính tốc độ quay, rồi mới ra lệnh cho bốn động cơ. Mức thứ hai là offboard, tức là lệnh đến từ máy tính mặt đất, như thẻ bên phải: backend gửi vận tốc mong muốn theo hướng mũi UAV, ví dụ tiến 2 mét mỗi giây, liên tục 20 lần mỗi giây. Dải sơ đồ bên dưới cho thấy đường đi của lệnh: người vận hành bấm nút, máy tính gửi lệnh, PX4 tính toán rồi điều khiển động cơ. Các thuật toán onboard là của PX4, nhóm dùng sẵn; phần nhóm tự xây dựng là lớp lệnh offboard và mission phía máy tính.
+
+======================================================================
+SLIDE 17: Vai trò của từng chế độ trong giám sát giao thông
+======================================================================
+Slide này trả lời câu hỏi của thầy: hai mức điều khiển hỗ trợ bài toán giao thông như thế nào. Nhiệm vụ đếm xe gồm bốn bước, mỗi bước dùng một chế độ phù hợp. Bước một, bay đến điểm quan sát: dùng Mission, nhóm tải cả lộ trình lên PX4 và PX4 tự bay, nên máy tính không cần gửi lệnh liên tục. Bước hai, căn khung hình: dùng Offboard, người vận hành xoay UAV cho thẳng hướng con đường rồi tiến hoặc lùi, để đoạn đường cần đếm nằm gọn trong ảnh. Bước ba, quan sát và đếm: dùng chế độ Hold, PX4 tự giữ UAV đứng yên một chỗ. Điều này rất quan trọng vì vùng đếm được đặt cố định trên ảnh, nếu UAV trôi thì vùng đếm sẽ lệch khỏi con đường; thử nghiệm cho thấy UAV giữ đúng độ cao 15,0 m trong 22 giây. Bước bốn, đổi khu vực: tải lộ trình mới lên và bay tiếp, không cần hạ cánh. Hạn chế hiện tại là hệ thống chưa đếm được khi UAV đang di chuyển.
+
+======================================================================
+SLIDE 20: Giữ nguyên vị trí sau khi kết thúc lộ trình
+======================================================================
+Đây là kết quả quan trọng nhất của phần điều khiển cho bài toán đếm xe. Biểu đồ là độ cao của UAV theo thời gian, chia thành ba vùng màu. Vùng đầu là Mission: UAV cất cánh và bay hết lộ trình trong 27 giây. Đến cuối lộ trình, thay vì tự hạ cánh như mặc định, nhóm cấu hình để UAV chuyển sang Hold, là vùng giữa: đường độ cao gần như nằm ngang, UAV giữ đúng 15,0 m trong 22 giây. Chỉ khi người vận hành bấm nút Hạ cánh, UAV mới hạ xuống, là vùng cuối. Nhờ vậy, UAV có thể đứng quan sát một đoạn đường bao lâu tùy ý, và camera đứng yên thì việc đếm xe theo vùng mới chính xác.
+
+======================================================================
+SLIDE 23: Sự cố: UAV mất ổn định khi bay qua khán đài
+======================================================================
+Trong quá trình thử nghiệm, nhóm cũng gặp một sự cố và em xin trình bày thẳng thắn. Hình bên trái là lộ trình bay, đường màu cam đi ngang qua khán đài. Biểu đồ bên phải là độ cao: UAV đang bay ổn định ở 15 m, đến khi qua khán đài thì PX4 báo lỗi lệch tư thế, tức là góc nghiêng thực tế khác nhiều so với góc được ra lệnh, và UAV rơi xuống thấp hơn điểm xuất phát 2,1 m. Nhóm thử nâng độ cao lên 35 m nhưng sự cố vẫn lặp lại. Nhóm nghi nguyên nhân là UAV va chạm với công trình, nhưng chưa đo chiều cao thật của khán đài trong mô phỏng, nên chưa dám kết luận chắc chắn. Hướng khắc phục là cho phép vẽ vùng cấm bay trên bản đồ, để lộ trình không đi qua các công trình.
+
+======================================================================
+SLIDE 25: Hạn chế của mô hình YOLOv8m gốc
+======================================================================
+Chuyển sang phần hai là mô hình nhận diện. Đầu tiên nhóm thử dùng YOLOv8m gốc, là mô hình đã được huấn luyện sẵn trên bộ dữ liệu COCO. Kết quả rất thấp: mAP50 chỉ 0,402. Đặc biệt với xe máy, độ nhạy, tức là tỉ lệ xe máy thật mà mô hình tìm ra được, chỉ đạt 0,243, nghĩa là cứ bốn xe máy thì khoảng ba xe bị bỏ sót. Có thể thấy trong ảnh: cột giữa là mô hình gốc, bỏ sót rất nhiều xe so với cột trái là nhãn thật. Nguyên nhân là ảnh trong COCO chủ yếu chụp ngang tầm mắt người, còn ảnh từ UAV nhìn từ trên xuống, chiếc xe trông khác hẳn. Vì vậy nhóm cần tinh chỉnh mô hình trên dữ liệu nhìn từ UAV.
+
+======================================================================
+SLIDE 31: Tinh chỉnh (fine-tune) từ trọng số COCO
+======================================================================
+Để tinh chỉnh, nhóm dùng kỹ thuật học chuyển giao, hay transfer learning. Thay vì huấn luyện từ con số không, việc cần hàng trăm nghìn ảnh, nhóm bắt đầu từ mô hình đã học trên COCO, như ô bên trái. Mô hình này đã biết nhận ra những đặc trưng chung như cạnh, góc, bánh xe, thân xe. Sau đó nhóm huấn luyện thêm 50 vòng, tức là 50 epoch, trên 6.371 ảnh nhìn từ UAV do nhóm tự tạo trong Gazebo, như ô giữa. Mô hình chỉ cần học thêm góc nhìn từ trên cao, nên cần ít dữ liệu và ít thời gian hơn nhiều. Kết quả là mô hình tinh chỉnh ở ô bên phải, mAP50 tăng từ 0,402 lên 0,982.
+
+======================================================================
+SLIDE 33: Kết quả đánh giá tổng thể
+======================================================================
+Đây là kết quả đánh giá trên tập test gồm 300 ảnh, là những ảnh mô hình chưa từng thấy trong lúc huấn luyện, nên phản ánh đúng khả năng thật. mAP50 tăng từ 0,402 lên 0,982. mAP50-95 là chỉ số khắt khe hơn, yêu cầu khung dự đoán phải trùng khít với khung thật hơn, cũng tăng từ 0,323 lên 0,876. Precision đạt 0,981, nghĩa là trong các khung mô hình báo là xe thì 98% là đúng; recall đạt 0,947, nghĩa là mô hình tìm ra được gần 95% số đối tượng thật. Biểu đồ radar bên phải so sánh bốn chỉ số: hình màu xám nhỏ là mô hình gốc, hình màu cam lớn là mô hình 50 epoch, cả bốn chiều đều cải thiện rõ.
+
+======================================================================
+SLIDE 38: Nguyên tắc đếm theo vùng
+======================================================================
+Sau khi nhận diện được xe trong từng ảnh, câu hỏi là đếm thế nào để mỗi xe chỉ được tính một lần. Nhóm dùng ByteTrack, thuật toán gán cho mỗi xe một mã số và nối xe đó qua các khung hình liên tiếp. Sau đó nhóm đặt một vùng đếm trên ảnh, là dải màu vàng trong hình. Một xe chỉ được cộng vào số đếm khi thỏa hai điều kiện: đi từ ngoài vào trong vùng, và đã được theo dõi liên tục ít nhất 3 khung hình. Điều kiện 3 khung hình giúp loại bỏ những khung nhận diện nhầm chỉ xuất hiện thoáng qua một lần. Từ số xe N đếm được trong thời gian T, hệ thống tính lưu lượng q bằng N chia T, đơn vị xe mỗi phút.
+
+======================================================================
+SLIDE 40: Đối chiếu số đếm với thực tế
+======================================================================
+Để biết hệ thống đếm đúng đến đâu, nhóm so với số liệu thật lấy trực tiếp từ mô phỏng, vì trong mô phỏng biết chính xác từng xe đi qua lúc nào. Trong 120 giây có 173 xe thật đi qua, hệ thống đếm được 136 xe. Biểu đồ cho thấy hai đường tích lũy: đường trên là số xe thật, đường dưới là số xe hệ thống đếm, khoảng cách giữa hai đường là phần bị sót. Trong 136 xe đếm được thì 135 xe là đúng, độ chính xác 99,3%, nên hệ thống gần như không đếm sai. Nhưng độ bao phủ chỉ 78%, tức là còn khoảng 22% số xe bị bỏ sót. Do đó lưu lượng đo được là 68 xe mỗi phút, thấp hơn lưu lượng thật 86,4 xe mỗi phút.
+
+======================================================================
+SLIDE 47: Giao diện giám sát trực tiếp
+======================================================================
+Phần ba là trạm mặt đất, và đây là màn hình giám sát chính của dashboard, chạy ngay trên trình duyệt. Ở trung tâm là hình ảnh trực tiếp từ camera UAV, mỗi phương tiện được đóng khung với màu riêng theo loại xe. Các thẻ số liệu cho biết số xe đã đếm, lưu lượng hiện tại và độ cao của UAV. Bên cạnh là danh sách các đối tượng đang được nhận diện. Như vậy người vận hành chỉ cần nhìn một màn hình là nắm được cả hình ảnh, số liệu giao thông và trạng thái UAV, không phải chuyển qua nhiều phần mềm.
+
+======================================================================
+SLIDE 55: Thử nghiệm tích hợp toàn hệ thống
+======================================================================
+Cuối cùng, nhóm chạy thử toàn bộ hệ thống cùng lúc. Người vận hành lập lộ trình bằng cách bấm điểm trên bản đồ của dashboard, tải lên UAV và bấm bắt đầu. UAV tự cất cánh và bay theo lộ trình; trong lúc đó camera gửi ảnh về, mô hình nhận diện và đếm xe, kết quả hiện trực tiếp trên giao diện. Khi xong, người vận hành bấm nút Hạ cánh trên giao diện. Ảnh bên trái là dashboard đang hiển thị lộ trình và vị trí UAV, ảnh bên phải là UAV đang bay trong Gazebo, chụp cùng thời điểm. Thử nghiệm này cho thấy ba phần của đề tài phối hợp được với nhau.
+
+======================================================================
+SLIDE 57: Hạn chế
+======================================================================
+Bên cạnh các kết quả đạt được, hệ thống còn ba hạn chế chính. Thứ nhất, hệ thống chưa chặn được lộ trình cắt qua công trình, dẫn đến sự cố ở khán đài như em đã trình bày. Thứ hai, còn bỏ sót khoảng 22% số phương tiện, chủ yếu là xe máy vì xe máy nhỏ trong ảnh; nhóm chưa tách được lỗi này nằm ở khâu nhận diện hay khâu theo dõi. Thứ ba, toàn bộ hệ thống mới thử nghiệm trong mô phỏng, chưa bay với UAV thật. Ba hạn chế này cũng chính là hướng phát triển tiếp theo của nhóm: thêm vùng cấm bay, cải thiện việc đếm xe máy, và thử nghiệm trên phần cứng thật.

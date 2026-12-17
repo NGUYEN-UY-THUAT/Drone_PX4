@@ -1,0 +1,55 @@
+{
+ "takeoff": {
+  "t_to_target": 9.3,
+  "alt_max": 11.63,
+  "speed_avg": 1.23
+ },
+ "square": {
+  "flight_s": 46.0,
+  "path_m": 56.0,
+  "alt_max": 12.1,
+  "n_max": 14.9,
+  "e_max": 14.9
+ },
+ "hold": {
+  "hold_s": [
+   22.0
+  ],
+  "alt_max": 15.1,
+  "phases": [
+   [
+    "Mission",
+    27.0
+   ],
+   [
+    "Hold",
+    22.0
+   ],
+   [
+    "Offboard",
+    2.0
+   ],
+   [
+    "Hold",
+    0.0
+   ],
+   [
+    "Hạ cánh",
+    16.0
+   ]
+  ]
+ },
+ "collision": {
+  "alt_min": -2.1
+ },
+ "collision_35": {
+  "Đặt cao 15 m": {
+   "alt_min": -2.1,
+   "alt_max": 15.9
+  },
+  "Đặt cao 35 m": {
+   "alt_min": -6.3,
+   "alt_max": 35.1
+  }
+ }
+}
